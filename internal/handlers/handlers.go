@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 	"time"
+	"runtime"
 
 	"github.com/Yandex-Practicum/go1fl-sprint6-final/internal/service"
 )
