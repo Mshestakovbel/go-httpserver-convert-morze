@@ -16,7 +16,13 @@ func HtmlHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "page not found", http.StatusInternalServerError)
 		return
 	}
-	data, err := os.ReadFile("../index.html")
+
+	//путь к папке с хендлером
+	_, thisFile, _, _ := runtime.Caller(0)
+	//от неё поднимаемся в корень проекта, где лежит index.html
+	indexPath := filepath.Join(filepath.Dir(thisFile), "..", "..", "index.html")
+
+	data, err := os.ReadFile(indexPath)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
