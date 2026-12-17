@@ -13,7 +13,7 @@ type Server struct {
 	Http   *http.Server
 }
 
-func HttpRouter(logger *log.Logger) *Server {
+func NewServer(logger *log.Logger) *Server {
 	//Создание роутера
 	mux := http.NewServeMux()
 
